@@ -67,7 +67,7 @@
     var ticks = [-0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8];
     var axis = '<div class="f-row f-axis" aria-hidden="true"><div class="f-label"></div><div class="f-plot">' + ticks.map(function (t) { return '<span style="left:' + X(t) + '%">' + (t > 0 ? '+' : '') + Math.round(t * 100) + '</span>'; }).join('') + '</div><div class="f-value">Points</div></div>';
     var row = function (p) { return forestRow(p.condition, p.study + ' · ' + p.cases + ' adults, ' + p.controls + ' controls', { est: p.excess, low: p.low, high: p.high }); };
-    var groups = [['main', 'Main comparison'], ['pilot', "Crohn's disease pilot (descriptive)"], ['adenoma', 'Adenoma (colorectal cancer precursor)']];
+    var groups = [['main', 'Main comparison'], ['pilot', "Crohn's disease pilot (descriptive; inconclusive in later checks)"], ['adenoma', 'Adenoma (colorectal cancer precursor)']];
     var html = axis + forestRow('Pooled estimate', 'Main comparison, all studies', { est: m.pooled.estimate, low: m.pooled.low, high: m.pooled.high }, 'f-pooled');
     groups.forEach(function (g) {
       html += '<h3 class="f-group">' + esc(g[1]) + '</h3>' + m.pairs.filter(function (p) { return p.group === g[0]; }).map(row).join('');

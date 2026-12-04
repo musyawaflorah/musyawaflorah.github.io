@@ -3,6 +3,20 @@
 
   "log": [
     {
+      "date": "2026-12-04",
+      "category": "Project status",
+      "title": "Independent validation planned on new cohorts",
+      "summary": "Six new colorectal cancer cohorts and three public cohorts never used in this project were identified for an independent test, using processed profiles released with a 2025 Nature Medicine study. A test plan, including how success will be judged, was recorded before any testing. No results yet.",
+      "links": []
+    },
+    {
+      "date": "2026-12-04",
+      "category": "Exploratory results",
+      "title": "Further checks: weaker studies removed and mouth bacteria tested",
+      "summary": "Removing three studies with design concerns shrank the extra alerts in other conditions to about 4 to 7 per 100 people, but they stayed above zero. Bacteria that usually live in the mouth explain part of them, especially in heart disease, but not in liver cirrhosis. The Crohn's disease pilot did not hold up and is now treated as inconclusive. These checks were added after earlier results were seen.",
+      "links": [{ "label": "Preliminary results", "url": "../results/" }]
+    },
+    {
       "date": "2026-11-08",
       "category": "Correction",
       "title": "Duplicate cancer study removed and results rerun",
