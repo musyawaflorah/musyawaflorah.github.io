@@ -2,6 +2,7 @@
 // The public URL comes from the SITE_URL environment variable, or siteUrl in site.config.json.
 // While neither is set, canonical links and sitemap.xml are left out on purpose, so
 // an unconfirmed domain is never published in the site's metadata.
+import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,6 +17,11 @@ const results = readJson('content/results.json');
 const siteUrl = (process.env.SITE_URL || config.siteUrl || '').replace(/\/+$/, '');
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+// A short fingerprint of each asset's contents, added to its URL. When a file changes, its URL changes,
+// so browsers fetch the new version instead of a cached copy.
+const assetVersion = (name) => createHash('sha256').update(readFileSync(join(root, 'src/assets', name))).digest('hex').slice(0, 10);
+const versions = { styles: assetVersion('styles.css'), site: assetVersion('site.js'), results: assetVersion('results.js') };
 
 function assertDate(date, where) {
   const valid = /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(`${date}T00:00:00Z`));
@@ -102,6 +108,7 @@ function renderPage(page) {
     resources: page.path === 'progress/' ? renderResources() : '',
     resultsData: page.path === 'results/' ? JSON.stringify(results).replace(/</g, '\\u003c') : '',
     resultsSummary: page.path === 'results/' ? renderResultsSummary() : '',
+    resultsJsVersion: versions.results,
   };
   const body = page.body.replace(/\{\{(\w+)\}\}/g, (_, k) => {
     if (!(k in replacements)) throw new Error(`Unknown placeholder {{${k}}} in ${page.path}`);
@@ -126,9 +133,9 @@ function renderPage(page) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
-  <link rel="stylesheet" href="${base}assets/styles.css">
+  <link rel="stylesheet" href="${base}assets/styles.css?v=${versions.styles}">
   <script>document.documentElement.classList.add('js')</script>
-  <script src="${base}assets/site.js" defer></script>
+  <script src="${base}assets/site.js?v=${versions.site}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
