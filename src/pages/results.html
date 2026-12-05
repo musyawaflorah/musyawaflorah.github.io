@@ -15,14 +15,14 @@ path: results/
 <div class="page-body">
   <div class="wrap">
     <aside class="callout dash-notice" aria-label="How to read these results">
-      <h2>Read this first</h2>
+      <h2>Important notes</h2>
       <p>These are exploratory results on public research data, from a first run and a fuller second model. They haven't had advisor or peer review, and checks of disease labels against the original papers are still in progress. These numbers may change.</p>
       <p><strong>Correction, November 8, 2026:</strong> a check against the original papers found that one cancer study, ThomasAM_2019_c, repeated 80 people from another, YachidaS_2019. Earlier versions of this page counted those people twice and included that study as an unseen test. It has been removed and every result here was rerun. With the first run's primary model, the pooled extra-alert rate fell from +2.1 to +0.7 points, and its interval now includes zero. The more accurate models still showed extra alerts. When specificity was matched across models, every model showed extra alerts, including the primary setting. Mean AUROC fell slightly for all models.</p>
       <p>This isn't a diagnostic test, a screening tool, or medical advice. Please take health questions to a qualified clinician.</p>
     </aside>
 
     <section class="dash-section" aria-labelledby="findings-title">
-      <h2 id="findings-title">What the first run shows</h2>
+      <h2 id="findings-title">Key findings from the first analysis</h2>
       <div class="dash-findings" id="findings"></div>
       <div class="dash-switch" role="group" aria-label="Choose a model">
         <span>Model</span>
@@ -33,23 +33,23 @@ path: results/
     </section>
 
     <section class="dash-section" aria-labelledby="full-title">
-      <h2 id="full-title">A fuller second model</h2>
+      <h2 id="full-title">Second model: selection within held-out folds</h2>
       <p class="dash-lead" id="full-lead"></p>
       <div class="dash-tiles" id="full-tiles"></div>
       <p class="note" id="full-note"></p>
-      <h3>Comparing models fairly</h3>
+      <h3>Model comparison at matched specificity</h3>
       <p class="dash-lead">Each model flags a different share of healthy people at its own threshold, which can make one look more disease-specific than it is. This check also sets each threshold so 90% of controls in each comparison aren't flagged.</p>
       <div class="dash-table-wrap" id="compare-table"></div>
       <p class="note">This comparison was added after earlier results were seen. Model accuracy here is optimistic, because these four setups were fixed after the first run. Intervals overlap widely.</p>
-      <h3>Microbes the second model relied on most</h3>
+      <h3>Species importance in the second model</h3>
       <p class="dash-lead">Shuffling these species lowered accuracy on unseen studies the most. That shows what the model used, not what causes cancer.</p>
       <div class="dash-species"><div><ol id="full-species"></ol></div></div>
     </section>
 
     <section class="dash-section" aria-labelledby="checks-title">
-      <h2 id="checks-title">Further checks, December 4</h2>
+      <h2 id="checks-title">Sensitivity analyses (December 4)</h2>
       <p class="dash-lead"><strong>The extra alerts held up, but they are smaller than they first looked.</strong> These checks were added after earlier results were seen, so they are exploratory.</p>
-      <h3>Removing studies with design concerns</h3>
+      <h3>Exclusion of studies with design concerns</h3>
       <p class="dash-lead">The second model was retrained without three cancer studies whose design raised concerns in the check against their original papers.</p>
       <div class="dash-table-wrap"><table>
         <thead><tr><th scope="col">Studies left out of training</th><th scope="col">Extra alerts in other conditions (points)</th><th scope="col">95% interval</th><th scope="col">Mean cancer AUROC</th></tr></thead>
@@ -62,7 +62,7 @@ path: results/
         </tbody>
       </table></div>
       <p class="note">Every interval stayed above zero, so a cautious estimate is about 4 to 7 extra alerts per 100 people with other conditions. The Crohn&rsquo;s disease pilot fell to about +3 points without these studies, so it is inconclusive.</p>
-      <h3>Mouth bacteria</h3>
+      <h3>Contribution of oral-associated bacteria</h3>
       <p class="dash-lead">Several species the model relies on, such as <em>Fusobacterium nucleatum</em>, usually live in the mouth.</p>
       <ul class="dash-list">
         <li>People with other conditions carried slightly more mouth-associated bacteria than their controls. People with liver cirrhosis carried far more.</li>
@@ -73,7 +73,7 @@ path: results/
     </section>
 
     <section class="dash-section" aria-labelledby="alerts-title">
-      <h2 id="alerts-title">Cancer-model alerts in other conditions</h2>
+      <h2 id="alerts-title">Excess alerts in non-cancer conditions</h2>
       <p class="dash-lead" id="alerts-lead"></p>
       <div class="dash-chart" id="forest"></div>
       <p class="note">Each row compares adults with a condition to healthy adult controls from the same study and country. Dots show the difference in alert rates, and lines show 95% intervals. A filled dot means the interval excludes zero, without adjustment for multiple comparisons. Cancer status usually isn't confirmed, so an alert isn't a confirmed false positive.</p>
@@ -81,7 +81,7 @@ path: results/
     </section>
 
     <section class="dash-section" aria-labelledby="stage-title">
-      <h2 id="stage-title">Detection by cancer stage</h2>
+      <h2 id="stage-title">Sensitivity by cancer stage</h2>
       <p class="dash-lead" id="stage-lead"></p>
       <div class="dash-switch" role="group" aria-label="Choose which studies to include">
         <span>Studies</span>
@@ -93,24 +93,24 @@ path: results/
     </section>
 
     <section class="dash-section" aria-labelledby="studies-title">
-      <h2 id="studies-title">Performance on studies the model never saw</h2>
+      <h2 id="studies-title">Performance on held-out studies</h2>
       <p class="dash-lead" id="studies-lead"></p>
       <div class="dash-table-wrap" id="study-table"></div>
     </section>
 
     <section class="dash-section" aria-labelledby="aware-title">
-      <h2 id="aware-title">Did teaching the model about other diseases help?</h2>
+      <h2 id="aware-title">Disease-aware training</h2>
       <div id="aware"></div>
     </section>
 
     <section class="dash-section" aria-labelledby="species-title">
-      <h2 id="species-title">Which microbes the model relied on</h2>
+      <h2 id="species-title">Species weights in the primary model</h2>
       <p class="dash-lead">These species had the largest weights in the primary model. They show what the model used, not what causes cancer.</p>
       <div class="dash-species" id="species"></div>
     </section>
 
     <section class="dash-section prose" aria-labelledby="limits-title">
-      <h2 id="limits-title">What these results can't show</h2>
+      <h2 id="limits-title">Limitations</h2>
       <ul>
         <li><strong>Why alerts happen:</strong> differences could reflect a condition, age, medication, geography, or how a study was run.</li>
         <li><strong>Confirmed false positives:</strong> comparison cohorts usually weren't confirmed to be cancer-free.</li>
@@ -125,7 +125,7 @@ path: results/
     </section>
 
     <section class="dash-section prose" aria-labelledby="methods-title">
-      <h2 id="methods-title">How it was done</h2>
+      <h2 id="methods-title">Methods</h2>
       <p>Data came from <a href="https://waldronlab.io/curatedMetagenomicData/">curatedMetagenomicData</a>, using species-level profiles and one sample per person. Models were tested by leaving out each of 10 cancer studies in turn. One more study was left out because it repeats people from another. The alert threshold aimed for 90% specificity using training data only.</p>
       <p>An analysis plan was recorded before any profiles were downloaded or models were run. Two data errors were found by checks during the run: mixed taxonomic ranks and repeated sample IDs. Those results were discarded, the errors were fixed, and the changes were logged.</p>
       <p>The second model followed a new plan recorded before it was trained. It tried 10 model setups and chose one inside each held-out fold, using only the training studies. It also fitted feature settings inside each training set and added calibration and age-standardized results.</p>

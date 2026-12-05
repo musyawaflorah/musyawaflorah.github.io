@@ -102,7 +102,7 @@
 
   function aware() {
     var lr = data.models[PRIMARY], a = data.aware;
-    el('aware').innerHTML = '<p class="dash-lead"><strong>Not in this first test.</strong> Adding other conditions as training examples didn\'t reduce extra alerts. They rose slightly, from ' + pts(lr.pooled.estimate) + ' to ' + pts(a.excess.estimate) + ' points, but the difference is small and uncertain.</p>' + '<div class="dash-table-wrap">' + table(['Measure', 'Standard model', 'Disease-aware model'], [
+    el('aware').innerHTML = '<p class="dash-lead"><strong>No reduction in excess alerts.</strong> Adding other conditions as negative training examples did not reduce excess alerts. The pooled estimate rose slightly, from ' + pts(lr.pooled.estimate) + ' to ' + pts(a.excess.estimate) + ' percentage points, and the uncertainty ranges overlap.</p>' + '<div class="dash-table-wrap">' + table(['Measure', 'Standard model', 'Disease-aware model'], [
       ['Pooled excess alerts (points)', pts(lr.pooled.estimate), pts(a.excess.estimate)],
       ['Mean AUROC', lr.meanAuroc.toFixed(2), a.auroc.toFixed(2)],
       ['Cancer sensitivity', pct(lr.sensitivity), pct(a.sensitivity)],
