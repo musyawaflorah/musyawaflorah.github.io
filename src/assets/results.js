@@ -107,7 +107,7 @@
       ['Mean AUROC', lr.meanAuroc.toFixed(2), a.auroc.toFixed(2)],
       ['Cancer sensitivity', pct(lr.sensitivity), pct(a.sensitivity)],
       ['Held-out specificity', pct(lr.specificity), pct(a.specificity)],
-    ]) + '</div><p class="note">Both models use logistic regression, but their alert thresholds differ slightly, so this isn\'t a formal comparison.</p>';
+    ]) + '</div>';
   }
 
   function species() {
