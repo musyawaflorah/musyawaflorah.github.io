@@ -1,6 +1,6 @@
 <!--
 title: Research | Sharon Nduku Mutiso
-description: A planned exploratory benchmark measuring how often stool microbiome AI for colorectal cancer raises false alerts for people with Crohn's disease and other conditions. Currently in proposal and protocol development.
+description: An exploratory benchmark measuring how often stool microbiome AI for colorectal cancer raises false alerts for people with Crohn's disease and other conditions. Preliminary results are available and haven't been peer reviewed.
 path: research/
 -->
 <header class="page-hero dark">
@@ -8,7 +8,7 @@ path: research/
   <div class="wrap">
     <p class="eyebrow fade-up" style="--delay:0.05s">Working project title</p>
     <h1 class="h1-long fade-up" style="--delay:0.12s">A Disease-Specificity Benchmark for Stool Microbiome AI in Colorectal Cancer</h1>
-    <p class="status-line fade-up" style="--delay:0.3s"><span>Status</span> <span class="pill" style="margin:0"><span class="pulse" aria-hidden="true"></span>Protocol development and first exploratory results</span></p>
+    <p class="status-line fade-up" style="--delay:0.3s"><span>Status</span> <span class="pill" style="margin:0"><span class="pulse" aria-hidden="true"></span>Exploratory results, under review</span></p>
   </div>
 </header>
 
@@ -22,11 +22,12 @@ path: research/
 
       <div class="reveal">
         <h2>Why ask it</h2>
-        <p>A model trained only on colorectal cancer and control samples has not been asked to tell cancer apart from other conditions that affect the gut. Inflammatory bowel disease, including Crohn&rsquo;s disease, is also associated with changes in the gut microbiome. This project sets out to measure whether that leads to false alerts across conditions, with Crohn&rsquo;s disease as a pilot, and whether adding disease information helps without causing more cancers to be missed.</p>
+        <p>A model trained only on colorectal cancer and control samples isn&rsquo;t trained to tell cancer apart from other conditions that affect the gut. Inflammatory bowel disease, including Crohn&rsquo;s disease, is also associated with changes in the gut microbiome. This project measures whether that leads to false alerts across conditions, with Crohn&rsquo;s disease as a pilot, and whether adding disease information helps without causing more cancers to be missed.</p>
+        <p>Earlier studies tested cancer models on people with some of these conditions, including type 2 diabetes, Parkinson&rsquo;s disease, and inflammatory bowel disease (<a href="https://pubmed.ncbi.nlm.nih.gov/30936547/">Wirbel and colleagues, 2019</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/30936548/">Thomas and colleagues, 2019</a>). This project covers more conditions and compares each one with healthy controls from the same study.</p>
       </div>
 
       <h2 class="reveal">Where the project stands</h2>
-      <p class="reveal">Only the items marked <strong>Done</strong> or <strong>In progress</strong> have started. A first exploratory analysis has been run on public processed profiles. Its <a href="{{root}}results/">preliminary results</a> haven't been peer reviewed, and no publications have happened.</p>
+      <p class="reveal">Only the items marked <strong>Done</strong> or <strong>In progress</strong> have started. Exploratory analyses have been run on public processed profiles, including a corrected second model and further checks on December 4, 2026. The <a href="{{root}}results/">preliminary results</a> are under independent review, haven't been peer reviewed, and no publications have happened.</p>
       <ol class="stages">
         <li class="stage stage-done reveal"><span class="status status-done">Done</span> <span>Define the research question</span></li>
         <li class="stage stage-progress reveal"><span class="status status-progress">In progress</span> <span>Develop the proposal and protocol</span></li>
@@ -44,7 +45,7 @@ path: research/
 
       <div class="reveal">
         <h2>Candidate data resource</h2>
-        <p>The candidate resource is the public processed stool microbiome profiles and associated metadata in <a href="https://waldronlab.io/curatedMetagenomicData/">curatedMetagenomicData</a>. It was used for the first exploratory run. Dataset suitability and patient-level labels are still being checked against the original papers.</p>
+        <p>The candidate resource is the public processed stool microbiome profiles and associated metadata in <a href="https://waldronlab.io/curatedMetagenomicData/">curatedMetagenomicData</a>. It was used for the exploratory analyses. The colorectal cancer studies have been checked against their original papers where free full texts were available, which found and removed one duplicated cohort. Labels for the other conditions are still being checked.</p>
       </div>
 
       <aside class="callout reveal" aria-label="Scope and limitations">

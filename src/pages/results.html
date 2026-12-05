@@ -46,6 +46,32 @@ path: results/
       <div class="dash-species"><div><ol id="full-species"></ol></div></div>
     </section>
 
+    <section class="dash-section" aria-labelledby="checks-title">
+      <h2 id="checks-title">Further checks, December 4</h2>
+      <p class="dash-lead"><strong>The extra alerts held up, but they are smaller than they first looked.</strong> These checks were added after earlier results were seen, so they are exploratory.</p>
+      <h3>Removing studies with design concerns</h3>
+      <p class="dash-lead">The second model was retrained without three cancer studies whose design raised concerns in the check against their original papers.</p>
+      <div class="dash-table-wrap"><table>
+        <thead><tr><th scope="col">Studies left out of training</th><th scope="col">Extra alerts in other conditions (points)</th><th scope="col">95% interval</th><th scope="col">Mean cancer AUROC</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">None</th><td>+7.4</td><td>+3.8 to +10.9</td><td>0.76</td></tr>
+          <tr><th scope="row">GuptaA 2019 (controls from a separate study)</th><td>+7.5</td><td>+3.5 to +11.5</td><td>0.76</td></tr>
+          <tr><th scope="row">WirbelJ 2018 (cancer samples taken after colonoscopy)</th><td>+5.5</td><td>+1.9 to +9.1</td><td>0.74</td></tr>
+          <tr><th scope="row">VogtmannE 2016 (controls without colonoscopy)</th><td>+3.7</td><td>+0.8 to +6.5</td><td>0.76</td></tr>
+          <tr><th scope="row">All three</th><td>+4.2</td><td>+0.8 to +7.6</td><td>0.73</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Every interval stayed above zero, so a cautious estimate is about 4 to 7 extra alerts per 100 people with other conditions. The Crohn&rsquo;s disease pilot fell to about +3 points without these studies, so it is inconclusive.</p>
+      <h3>Mouth bacteria</h3>
+      <p class="dash-lead">Several species the model relies on, such as <em>Fusobacterium nucleatum</em>, usually live in the mouth.</p>
+      <ul class="dash-list">
+        <li>People with other conditions carried slightly more mouth-associated bacteria than their controls. People with liver cirrhosis carried far more.</li>
+        <li>Removing 21 mouth-associated genera from the model lowered the pooled extra alerts from +7.4 to +5.7 points. For atherosclerotic cardiovascular disease, they fell from +27.1 to +10.6.</li>
+        <li>For liver cirrhosis, extra alerts stayed high, at +27.4, so mouth bacteria don&rsquo;t explain them there.</li>
+      </ul>
+      <p class="note">Mouth-associated species in colorectal cancer have also been studied by <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12283368/">Piccinno and colleagues, 2025</a>. The genus list used here is approximate, and these checks don&rsquo;t show cause.</p>
+    </section>
+
     <section class="dash-section" aria-labelledby="alerts-title">
       <h2 id="alerts-title">Cancer-model alerts in other conditions</h2>
       <p class="dash-lead" id="alerts-lead"></p>

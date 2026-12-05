@@ -102,12 +102,12 @@
 
   function aware() {
     var lr = data.models[PRIMARY], a = data.aware;
-    el('aware').innerHTML = '<p class="dash-lead">Not much in this first test. Adding other conditions as training examples barely changed the primary model.</p>' + '<div class="dash-table-wrap">' + table(['Measure', 'Standard model', 'Disease-aware model'], [
+    el('aware').innerHTML = '<p class="dash-lead"><strong>Not in this first test.</strong> Adding other conditions as training examples didn\'t reduce extra alerts. They rose slightly, from ' + pts(lr.pooled.estimate) + ' to ' + pts(a.excess.estimate) + ' points, but the difference is small and uncertain.</p>' + '<div class="dash-table-wrap">' + table(['Measure', 'Standard model', 'Disease-aware model'], [
       ['Pooled excess alerts (points)', pts(lr.pooled.estimate), pts(a.excess.estimate)],
       ['Mean AUROC', lr.meanAuroc.toFixed(2), a.auroc.toFixed(2)],
       ['Cancer sensitivity', pct(lr.sensitivity), pct(a.sensitivity)],
       ['Held-out specificity', pct(lr.specificity), pct(a.specificity)],
-    ]) + '</div><p class="note">Both models use logistic regression. Thresholds and specificity differ slightly, so these results aren\'t a formal test.</p>';
+    ]) + '</div><p class="note">Both models use logistic regression, but their alert thresholds differ slightly, so this isn\'t a formal comparison.</p>';
   }
 
   function species() {
